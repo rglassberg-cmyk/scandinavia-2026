@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Scandinavia ✈">
+<title>Scandinavia 2026</title>
+<style>
+/* ── TOKENS ── */
+:root {
+  --navy:    #1B3A6B;
+  --blue:    #2C5FA3;
+  --blue-m:  #4A7FC1;
+  --blue-lt: #EEF4FF;
+  --teal:    #1A7A8F;
+  --amber:   #E8A030;
+  --amber-lt:#FFF8EC;
+  --green:   #2A9D5C;
+  --green-lt:#EDFAF3;
+  --purple:  #7B5EA7;
+  --purple-lt:#F3EEFF;
+  --bg:      #F0F5FB;
+  --card:    #FFFFFF;
+  --text:    #1A2740;
+  --text2:   #5A6880;
+  --text3:   #9BA8B5;
+  --border:  #DDE6F5;
+  --sh:      0 2px 14px rgba(27,58,107,0.09);
+  --sh-lg:   0 6px 28px rgba(27,58,107,0.14);
+  --r:       16px;
+  --r-sm:    10px;
+  --nav:     68px;
+}
+
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;color:var(--text);-webkit-tap-highlight-color:transparent;}
+a{color:inherit;text-decoration:none;}
+button{background:none;border:none;cursor:pointer;font-family:inherit;}
+
+/* ── LAYOUT ── */
+#app{height:100%;display:flex;flex-direction:column;overflow:hidden;}
+.pages{flex:1;overflow:hidden;position:relative;}
+.page{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(var(--nav) + 20px);opacity:0;pointer-events:none;transition:opacity .18s ease;}
+.page.active{opacity:1;pointer-events:all;}
+.page-inner{padding:0 16px;}
+
+/* ── BOTTOM NAV ── */
+.bot-nav{flex-shrink:0;height:var(--nav);background:var(--card);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding-top:6px;box-shadow:0 -2px 12px rgba(27,58,107,0.07);}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;color:var(--text3);transition:color .15s;}
+.nav-btn.active{color:var(--blue);}
+.nav-icon{font-size:22px;line-height:1;}
+.nav-lbl{font-size:10px;font-weight:600;letter-spacing:.03em;}
+
+/* ── HOME HERO ── */
+.hero{background:linear-gradient(145deg,#1B3A6B 0%,#2C5FA3 40%,#1A7A8F 75%,#22919F 100%);border-radius:0 0 28px 28px;padding:52px 22px 28px;margin-bottom:20px;color:#fff;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='400' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='320' cy='60' rx='180' ry='80' fill='rgba(255,255,255,0.04)'/%3E%3Cellipse cx='80' cy='140' rx='120' ry='60' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E") no-repeat center/cover;pointer-events:none;}
+.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:6px;}
+.hero-title{font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:4px;}
+.hero-sub{font-size:14px;opacity:.75;font-weight:400;margin-bottom:18px;}
+.route-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.route-chip{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.25);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;color:#fff;}
+.route-sep{color:rgba(255,255,255,0.5);font-size:14px;}
+
+/* ── COUNTDOWN ── */
+.countdown-card{background:var(--card);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh);margin:0 16px 16px;display:flex;align-items:center;gap:14px;}
+.cd-icon{font-size:28px;}
+.cd-label{font-size:12px;color:var(--text2);font-weight:500;}
+.cd-value{font-size:18px;font-weight:700;color:var(--navy);}
+.cd-sub{font-size:11px;color:var(--text3);margin-top:1px;}
+
+/* ── REMINDERS ── */
+.section-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:0 0 10px;}
+.reminder-card{background:var(--amber-lt);border:1px solid #F0C060;border-radius:var(--r-sm);padding:12px 14px;margin-bottom:8px;font-size:13px;line-height:1.55;color:#6B4400;}
+.reminder-card strong{color:#4A2E00;}
+
+/* ── QUICK ACCESS ── */
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 4px;}
+.qa-card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:transform .12s,box-shadow .12s;}
+.qa-card:active{transform:scale(.97);box-shadow:var(--sh-lg);}
+.qa-emoji{font-size:26px;margin-bottom:4px;}
+.qa-title{font-size:14px;font-weight:700;color:var(--navy);}
+.qa-desc{font-size:11px;color:var(--text2);}
+
+/* ── PAGE HEADERS ── */
+.pg-header{padding:52px 16px 16px;background:linear-gradient(180deg,var(--blue-lt) 0%,var(--bg) 100%);}
+.pg-title{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--navy);}
+.pg-sub{font-size:13px;color:var(--text2);margin-top:3px;}
+
+/* ── DAY CARDS ── */
+.day-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:12px;overflow:hidden;cursor:pointer;}
+.day-hdr{display:flex;align-items:center;gap:12px;padding:14px 16px;}
+.day-badge{background:var(--blue);border-radius:12px;min-width:48px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;}
+.day-badge .d-num{font-size:18px;font-weight:800;color:#fff;line-height:1;}
+.day-badge .d-lbl{font-size:9px;font-weight:600;color:rgba(255,255,255,.65);letter-spacing:.06em;text-transform:uppercase;}
+.day-badge.shabbat{background:var(--purple);}
+.day-badge.travel{background:var(--teal);}
+.day-meta{flex:1;min-width:0;}
+.day-date-str{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px;}
+.day-title-str{font-size:15px;font-weight:700;color:var(--navy);line-height:1.3;}
+.city-tag{display:inline-block;background:var(--blue-lt);color:var(--blue);border-radius:20px;padding:2px 8px;font-size:10px;font-weight:700;margin-top:4px;}
+.city-tag.gbg{background:#EEF8EE;color:#2A6B2A;}
+.city-tag.sto{background:#FEF0E0;color:#9B4500;}
+.city-tag.travel{background:#EDF8FA;color:#0A6070;}
+.city-tag.shabbat{background:var(--purple-lt);color:var(--purple);}
+.day-arrow{font-size:20px;color:var(--text3);transition:transform .2s;flex-shrink:0;}
+.day-card.open .day-arrow{transform:rotate(90deg);}
+
+/* ── BOARDING PASS DIVIDER ── */
+.bp-div{display:none;align-items:center;padding:0 8px;}
+.day-card.open .bp-div{display:flex;}
+.bp-punch{width:20px;height:20px;background:var(--bg);border-radius:50%;flex-shrink:0;}
+.bp-dashes{flex:1;border-top:2px dashed var(--border);margin:0 4px;}
+
+/* ── DAY CONTENT ── */
+.day-body{display:none;padding:12px 16px 18px;}
+.day-card.open .day-body{display:block;}
+
+/* ── TIMELINE ── */
+.tl{position:relative;}
+.tl-item{display:flex;gap:10px;margin-bottom:14px;position:relative;}
+.tl-item:not(:last-child)::before{content:'';position:absolute;left:36px;top:20px;width:2px;height:calc(100% + 2px);background:var(--border);}
+.tl-time{font-size:11px;font-weight:700;color:var(--text3);min-width:42px;padding-top:3px;letter-spacing:.02em;}
+.tl-dot{width:10px;height:10px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:4px;border:2px solid var(--card);box-shadow:0 0 0 2px var(--blue);}
+.tl-dot.amber{background:var(--amber);box-shadow:0 0 0 2px var(--amber);}
+.tl-dot.green{background:var(--green);box-shadow:0 0 0 2px var(--green);}
+.tl-dot.purple{background:var(--purple);box-shadow:0 0 0 2px var(--purple);}
+.tl-content{flex:1;min-width:0;}
+.tl-head{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:2px;}
+.tl-note{font-size:12px;color:var(--text2);line-height:1.5;}
+
+/* ── WALK SECTIONS ── */
+.walk-block{background:var(--amber-lt);border-radius:var(--r-sm);padding:10px 12px;margin-top:6px;}
+.walk-block-title{font-size:12px;font-weight:700;color:#7A4800;margin-bottom:8px;display:flex;align-items:center;gap:5px;}
+.spots-scroll{display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;scrollbar-width:none;}
+.spots-scroll::-webkit-scrollbar{display:none;}
+.spot-pill{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #F0C060;border-radius:20px;padding:5px 11px;font-size:12px;font-weight:600;color:#6B4400;white-space:nowrap;flex-shrink:0;cursor:pointer;transition:background .12s;}
+.spot-pill:active{background:var(--amber-lt);}
+
+/* ── BOOKING CARDS ── */
+.bk-section{margin-bottom:24px;}
+.bk-section-title{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;padding:0 2px;}
+.bk-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;margin-bottom:10px;}
+.bk-card-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.bk-icon{font-size:24px;flex-shrink:0;width:40px;height:40px;background:var(--blue-lt);border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.bk-name{font-size:15px;font-weight:700;color:var(--navy);line-height:1.25;}
+.bk-when{font-size:12px;color:var(--text2);margin-top:2px;}
+.bk-conf{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:700;font-family:'Courier New',monospace;cursor:pointer;margin-bottom:8px;letter-spacing:.04em;}
+.bk-conf .copy-icon{font-size:13px;opacity:.7;}
+.bk-row{font-size:12px;color:var(--text2);margin-bottom:5px;display:flex;gap:6px;align-items:flex-start;}
+.bk-row-icon{flex-shrink:0;margin-top:1px;}
+.bk-warning{background:#FFF5EC;border:1px solid #F0C060;border-radius:8px;padding:8px 10px;font-size:11px;color:#7A4800;margin-top:8px;line-height:1.55;}
+.bk-links{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.bk-btn{display:inline-flex;align-items:center;gap:5px;background:var(--blue-lt);color:var(--blue);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;transition:background .12s;}
+.bk-btn:active{background:var(--blue);color:#fff;}
+.bk-btn.green{background:var(--green-lt);color:var(--green);}
+.bk-credit{background:var(--green-lt);border:1px solid #A8DFC0;border-radius:8px;padding:8px 10px;font-size:11px;color:#155A35;margin-top:8px;}
+
+/* ── RESTAURANT CARDS ── */
+.rest-city{font-size:20px;font-weight:700;color:var(--navy);margin:20px 0 12px;letter-spacing:-.01em;}
+.rest-city:first-child{margin-top:0;}
+.rest-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px;margin-bottom:10px;}
+.rest-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px;}
+.rest-name{font-size:15px;font-weight:700;color:var(--navy);}
+.rest-when-tag{background:var(--blue-lt);color:var(--blue);border-radius:20px;padding:3px 9px;font-size:10px;font-weight:700;flex-shrink:0;white-space:nowrap;}
+.rest-desc{font-size:12px;color:var(--text2);line-height:1.55;margin-bottom:8px;}
+.diet-tag{display:inline-block;background:var(--green-lt);color:var(--green);border-radius:6px;padding:2px 7px;font-size:11px;font-weight:600;margin-right:4px;margin-bottom:6px;}
+.diet-tag.note{background:#FEF0E0;color:#9B4500;}
+.rest-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.rest-btn{display:inline-flex;align-items:center;gap:4px;background:var(--blue-lt);color:var(--blue);border-radius:8px;padding:7px 11px;font-size:12px;font-weight:700;transition:background .12s;}
+.rest-btn:active{background:var(--blue);color:#fff;}
+.rest-btn.maps{background:var(--green-lt);color:var(--green);}
+.rest-note{background:var(--amber-lt);border-radius:8px;padding:8px 10px;font-size:11px;color:#7A4800;margin-top:8px;}
+
+/* ── INFO PAGE ── */
+.info-section{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:12px;overflow:hidden;}
+.info-section-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer;}
+.info-section-hdr-left{display:flex;align-items:center;gap:10px;}
+.info-icon{font-size:20px;width:36px;height:36px;background:var(--blue-lt);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.info-title{font-size:15px;font-weight:700;color:var(--navy);}
+.info-arrow{font-size:18px;color:var(--text3);transition:transform .2s;}
+.info-section.open .info-arrow{transform:rotate(90deg);}
+.info-body{display:none;padding:0 16px 16px;}
+.info-section.open .info-body{display:block;}
+.info-row{padding:10px 0;border-top:1px solid var(--border);font-size:13px;line-height:1.6;color:var(--text2);}
+.info-row:first-child{border-top:none;}
+.info-row strong{color:var(--navy);font-weight:700;}
+.info-row a{color:var(--blue);font-weight:600;}
+.info-tag{display:inline-block;background:var(--blue-lt);color:var(--blue);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;margin-right:4px;}
+.info-tag.purple{background:var(--purple-lt);color:var(--purple);}
+.info-tag.amber{background:var(--amber-lt);color:#7A4800;}
+.info-tag.green{background:var(--green-lt);color:var(--green);}
+.phrase-table{width:100%;border-collapse:collapse;margin-top:6px;}
+.phrase-table td{padding:6px 4px;font-size:12px;border-bottom:1px solid var(--border);vertical-align:top;}
+.phrase-table td:first-child{color:var(--text2);width:42%;}
+.phrase-table td:nth-child(2){font-weight:700;color:var(--navy);width:29%;}
+.phrase-table td:nth-child(3){color:var(--blue);font-style:italic;width:29%;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:calc(var(--nav) + 16px);left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;border-radius:20px;padding:9px 18px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;pointer-events:none;z-index:999;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── UTIL ── */
+.mt4{margin-top:4px;} .mt8{margin-top:8px;} .mt12{margin-top:12px;} .mt16{margin-top:16px;}
+.divider{height:1px;background:var(--border);margin:10px 0;}
+</style>
+</head>
+<body>
+
+<div id="app">
+<div class="pages">
+
+<!-- ════════════════════════════════════════
+     PAGE: HOME
+════════════════════════════════════════ -->
+<div class="page active" id="pg-home">
+
+  <div class="hero">
+    <div class="hero-eyebrow">Becca &amp; Bruce</div>
+    <div class="hero-title">Scandinavia 2026</div>
+    <div class="hero-sub">July 29 – August 7 &nbsp;·&nbsp; 10 days</div>
+    <div class="route-chips">
+      <div class="route-chip">🇺🇸 NYC</div>
+      <div class="route-sep">→</div>
+      <div class="route-chip">🇫🇷 Paris</div>
+      <div class="route-sep">→</div>
+      <div class="route-chip">🇩🇰 Copenhagen</div>
+      <div class="route-sep">→</div>
+      <div class="route-chip">🇸🇪 Gothenburg</div>
+      <div class="route-sep">→</div>
+      <div class="route-chip">🇸🇪 Stockholm</div>
+    </div>
+  </div>
+
+  <div class="countdown-card">
+    <div class="cd-icon">✈️</div>
+    <div>
+      <div class="cd-label" id="cd-label">Loading…</div>
+      <div class="cd-value" id="cd-value">—</div>
+      <div class="cd-sub" id="cd-sub"></div>
+    </div>
+  </div>
+
+  <div class="page-inner">
+    <div class="section-label" id="reminder-label">Reminders</div>
+    <div id="reminders-container">
+      <div class="reminder-card">⚠️ <strong>Call NH Collection</strong> to request double/king bed configuration before arrival Jul 30. Call +45 33 96 98 00 · Conf: 35500SG025800</div>
+      <div class="reminder-card">⚠️ <strong>Høst reconfirmation</strong> email arrives ~Jul 29 — must respond to hold your reservation. Check hoest@cofoco.dk or +45 89938409.</div>
+      <div class="reminder-card">📋 <strong>Danish Jewish Museum</strong> — walk-in is fine, or pre-buy at GetYourGuide.com if you prefer. 100 DKK/person, Fri Jul 31 ~3:30pm.</div>
+    </div>
+
+    <div class="section-label mt16">Quick access</div>
+    <div class="qa-grid">
+      <div class="qa-card" onclick="goTo('days')">
+        <div class="qa-emoji">📅</div>
+        <div class="qa-title">Day by Day</div>
+        <div class="qa-desc">Full itinerary with timings</div>
+      </div>
+      <div class="qa-card" onclick="goTo('bookings')">
+        <div class="qa-emoji">🎫</div>
+        <div class="qa-title">Bookings</div>
+        <div class="qa-desc">All confirmation numbers</div>
+      </div>
+      <div class="qa-card" onclick="goTo('eat')">
+        <div class="qa-emoji">🍽️</div>
+        <div class="qa-title">Where to Eat</div>
+        <div class="qa-desc">Unbooked restaurant guide</div>
+      </div>
+      <div class="qa-card" onclick="goTo('info')">
+        <div class="qa-emoji">ℹ️</div>
+        <div class="qa-title">Good to Know</div>
+        <div class="qa-desc">Shabbat times, transit, tips</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: DAYS
+════════════════════════════════════════ -->
+<div class="page" id="pg-days">
+  <div class="pg-header">
+    <div class="pg-title">Day by Day</div>
+    <div class="pg-sub">Tap any day to expand</div>
+  </div>
+  <div class="page-inner">
+
+    <!-- DAY 0: WED JUL 29 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-hdr">
+        <div class="day-badge travel"><span class="d-num">0</span><span class="d-lbl">Day</span></div>
+        <div class="day-meta">
+          <div class="day-date-str">Wed, Jul 29</div>
+          <div class="day-title-str">Depart New York</div>
+          <span class="city-tag travel">✈️ NYC → Paris</span>
+        </div>
+        <div class="day-arrow">›</div>
+      </div>
+      <div class="bp-div"><div class="bp-punch"></div><div class="bp-dashes"></div><div class="bp-punch"></div></div>
+      <div class="day-body">
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-time">All day</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">Final prep day</div>
+              <div class="tl-note">Pack, charge devices, download offline maps for Copenhagen, Gothenburg &amp; Stockholm.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~9pm</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Head to EWR</div>
+              <div class="tl-note">Allow 3 hours before departure. Terminal B for Air France.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">11:55pm</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">✈️ AF065 departs EWR</div>
+              <div class="tl-note">Air France · A350-900 · Arriving CDG Thursday 1:10pm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 1: THU JUL 30 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-hdr">
+        <div class="day-badge travel"><span class="d-num">1</span><span class="d-lbl">Day</span></div>
+        <div class="day-meta">
+          <div class="day-date-str">Thu, Jul 30</div>
+          <div class="day-title-str">Paris Layover → Copenhagen</div>
+          <span class="city-tag travel">🇫🇷 Paris · 🇩🇰 CPH</span>
+        </div>
+        <div class="day-arrow">›</div>
+      </div>
+      <div class="bp-div"><div class="bp-punch"></div><div class="bp-dashes"></div><div class="bp-punch"></div></div>
+      <div class="day-body">
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-time">1:10pm</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Land at CDG</div>
+              <div class="tl-note">Passport control, then RER B from airport toward Paris (~40 min to Châtelet). Don't go all the way into the city — RER B stop "Châtelet–Les Halles" then transfer to Metro Line 6.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~2:45pm</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚶 Trocadéro &amp; Rue Saint-Dominique</div>
+              <div class="tl-note">The classic Eiffel Tower view from the Trocadéro stairs, then 15-min walk to Boulangerie Liberté.</div>
+              <div class="walk-block">
+                <div class="walk-block-title">📍 Where to go</div>
+                <div class="spots-scroll">
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Trocadero+Paris" target="_blank">📍 Trocadéro stairs</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Eiffel+Tower+Paris" target="_blank">📍 Eiffel Tower view</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Boulangerie+Liberte+58+Rue+Saint-Dominique+Paris" target="_blank">🥐 Boulangerie Liberté</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Rue+Saint-Dominique+Paris" target="_blank">📍 Rue Saint-Dominique</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~5:15pm</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Head back to CDG</div>
+              <div class="tl-note">Metro Line 6 → Châtelet → RER B → CDG. Allow 75 minutes. Be at CDG by 6:30pm for 9pm departure.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">9:00pm</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">✈️ AF1350 departs CDG</div>
+              <div class="tl-note">Air France · A220-300 · Arriving Copenhagen 10:55pm</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">10:55pm</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Arrive Copenhagen</div>
+              <div class="tl-note">Metro M2 to Christianshavn. Check in NH Collection, Strandgade 7. Rest!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 2: FRI JUL 31 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-hdr">
+        <div class="day-badge"><span class="d-num">2</span><span class="d-lbl">Day</span></div>
+        <div class="day-meta">
+          <div class="day-date-str">Fri, Jul 31 · Shabbat ~9:10pm</div>
+          <div class="day-title-str">Copenhagen Day 1</div>
+          <span class="city-tag">🇩🇰 Copenhagen</span>
+        </div>
+        <div class="day-arrow">›</div>
+      </div>
+      <div class="bp-div"><div class="bp-punch"></div><div class="bp-dashes"></div><div class="bp-punch"></div></div>
+      <div class="day-body">
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-time">Morning</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">Breakfast at NH Collection</div>
+              <div class="tl-note">Included with your Chase Sapphire Reserve benefit. Daily for both of you — use it every morning.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">10:45am</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Arrive Tropical Bikes</div>
+              <div class="tl-note">Vester Voldgade 2A. Must arrive 15 min before 11am tour start. Booking #358436302.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">11am–2pm</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚲 Highlights Bike Tour</div>
+              <div class="tl-note">3 hours covering Copenhagen's major sights. Tour ends back at Vester Voldgade.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">2–3:30pm</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">Back to hotel</div>
+              <div class="tl-note">Shower, change, rest. You have time — no rush.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">3:30pm</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚶 Walk to Danish Jewish Museum</div>
+              <div class="tl-note">15 min walk from hotel through Slotsholmen (the island of palaces). Look for these on the way:</div>
+              <div class="walk-block">
+                <div class="walk-block-title">📍 On the walk through Slotsholmen</div>
+                <div class="spots-scroll">
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Christiansborg+Palace+Copenhagen" target="_blank">📍 Christiansborg Palace</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=The+Black+Diamond+Library+Copenhagen" target="_blank">📍 The Black Diamond Library</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Royal+Library+Garden+Copenhagen" target="_blank">📍 Royal Library Garden</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Thorvaldsens+Museum+Copenhagen" target="_blank">📍 Thorvaldsens Museum</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">3:30–5pm</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Danish Jewish Museum</div>
+              <div class="tl-note">Proviantpassagen 6. Walk-in, 100 DKK/person. Designed by Daniel Libeskind — the tilted floors and walls are part of the experience. Allow 90 min.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">5–5:45pm</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚶 Wander Christianshavn before dinner</div>
+              <div class="tl-note">Your hotel neighborhood. Lovely to explore before heading to Høst.</div>
+              <div class="walk-block">
+                <div class="walk-block-title">📍 Christianshavn highlights</div>
+                <div class="spots-scroll">
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Vor+Frelsers+Kirke+Copenhagen" target="_blank">📍 Church of Our Saviour (spiral tower)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Overgaden+Neden+Vandet+Copenhagen" target="_blank">📍 Canal path (Overgaden Neden Vandet)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Christiania+Copenhagen" target="_blank">📍 Christiania entrance</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Cirkelbroen+Copenhagen" target="_blank">📍 Cirkelbroen (circle bridge)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">6–8:15pm</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">⭐ Dinner at Høst</div>
+              <div class="tl-note">Nørre Farimagsgade 41. Booking #14453874. Table until 8:15pm. Dietary notes on file (no shellfish, no pork). Prix fixe menu — choose courses when seated.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~8:30pm</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Metro home</div>
+              <div class="tl-note">Nørreport → Christianshavn. ~10 minutes. Home by 8:45pm.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">9:10pm</div>
+            <div class="tl-dot purple"></div>
+            <div class="tl-content">
+              <div class="tl-head">✡️ Shabbat candle lighting</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 3: SAT AUG 1 (SHABBAT) -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-hdr">
+        <div class="day-badge shabbat"><span class="d-num">3</span><span class="d-lbl">Day</span></div>
+        <div class="day-meta">
+          <div class="day-date-str">Sat, Aug 1 · Shabbat · All walking</div>
+          <div class="day-title-str">Shabbat in Copenhagen</div>
+          <span class="city-tag shabbat">✡️ Shabbat</span>
+        </div>
+        <div class="day-arrow">›</div>
+      </div>
+      <div class="bp-div"><div class="bp-punch"></div><div class="bp-dashes"></div><div class="bp-punch"></div></div>
+      <div class="day-body">
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-time">Morning</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">Leisurely breakfast at hotel</div>
+              <div class="tl-note">Included, no rush. This is the most relaxed day of the trip.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~10am</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚶 Walk to Great Synagogue (1.2km)</div>
+              <div class="tl-note">A beautiful walk through the heart of old Copenhagen.</div>
+              <div class="walk-block">
+                <div class="walk-block-title">📍 What to look for on the way</div>
+                <div class="spots-scroll">
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Strøget+Copenhagen" target="_blank">📍 Strøget (Europe's longest pedestrian street)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Gammeltorv+Copenhagen" target="_blank">📍 Gammeltorv (old market square)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Vor+Frue+Kirke+Copenhagen" target="_blank">📍 Copenhagen Cathedral</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Rundetårn+Copenhagen" target="_blank">📍 Round Tower (17th century)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Great+Synagogue+Krystalgade+Copenhagen" target="_blank">📍 Great Synagogue, Krystalgade 12</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">Midday</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚶 Walk to Torvehallerne (~1.5km north)</div>
+              <div class="tl-note">Copenhagen's beautiful covered food market. Wander, absorb, look.</div>
+              <div class="walk-block">
+                <div class="walk-block-title">📍 In this area</div>
+                <div class="spots-scroll">
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Israels+Plads+Copenhagen" target="_blank">📍 Israels Plads square</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Torvehallerne+Copenhagen" target="_blank">📍 Torvehallerne market</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Botanisk+Have+Copenhagen" target="_blank">📍 Botanical Garden (free, beautiful)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Soerne+Lakes+Copenhagen" target="_blank">📍 The Lakes (Søerne)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">3–5pm</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">⭐ ROOF Bar &amp; Lounge</div>
+              <div class="tl-note">NH Collection rooftop — just take the elevator up in your own hotel. Table booked 3–5pm. Use $100 Chase property credit by charging to room. Drinks, snacks, harbor views.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">Afternoon</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚶 Evening walk around Christianshavn</div>
+              <div class="walk-block">
+                <div class="walk-block-title">📍 Canal neighborhood</div>
+                <div class="spots-scroll">
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Vor+Frelsers+Kirke+Copenhagen" target="_blank">📍 Church of Our Saviour</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Christiania+Copenhagen" target="_blank">📍 Christiania (free town)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Cirkelbroen+bridge+Copenhagen" target="_blank">📍 Cirkelbroen bridge</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Christianshavn+canal+Copenhagen" target="_blank">📍 Christianshavn canals</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">9:10pm</div>
+            <div class="tl-dot purple"></div>
+            <div class="tl-content">
+              <div class="tl-head">✡️ Shabbat ends</div>
+              <div class="tl-note">Optional: 15-min walk to Islands Brygge Havnebad for a harbor swim in the summer dusk. Free public outdoor pool, open late in summer.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 4: SUN AUG 2 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-hdr">
+        <div class="day-badge travel"><span class="d-num">4</span><span class="d-lbl">Day</span></div>
+        <div class="day-meta">
+          <div class="day-date-str">Sun, Aug 2</div>
+          <div class="day-title-str">Roskilde Vikings → Gothenburg</div>
+          <span class="city-tag travel">🚢→🚂 Travel Day</span>
+        </div>
+        <div class="day-arrow">›</div>
+      </div>
+      <div class="bp-div"><div class="bp-punch"></div><div class="bp-dashes"></div><div class="bp-punch"></div></div>
+      <div class="day-body">
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-time">7–8am</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">Breakfast + check out NH Collection</div>
+              <div class="tl-note">Checkout by 12pm, but leaving early. Metro to Copenhagen H station.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">8:30am</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Drop bags at left luggage</div>
+              <div class="tl-note">DSB left luggage at Copenhagen H. You'll collect them after Roskilde before the 2:29pm train.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">9:00am</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Train to Roskilde</div>
+              <div class="tl-note">~25 min from Copenhagen H. Regular DSB train, pay by card.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">9:25am</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚶 Walk to Viking Ship Museum (15 min)</div>
+              <div class="tl-note">The walk from the station passes the cathedral — worth a stop.</div>
+              <div class="walk-block">
+                <div class="walk-block-title">📍 On the walk to the museum</div>
+                <div class="spots-scroll">
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Roskilde+Cathedral+Denmark" target="_blank">📍 Roskilde Cathedral (UNESCO) — burial place of Danish kings</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Roskilde+fjord+harbor" target="_blank">📍 Roskilde fjord waterfront</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">9:45am</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Explore outdoor shipyard</div>
+              <div class="tl-note">Museum opens at 10am. Spend 20 min exploring the outdoor boatbuilding yard.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">10:15am</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">⭐ Viking sailing on Roskilde Fjord</div>
+              <div class="tl-note">Order #1120806. Show PDF ticket on phone. 1 hour — you're crew, not passengers. Bring a warm waterproof layer, always colder on the water. Ends ~11:15am.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">11:15am</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Indoor museum</div>
+              <div class="tl-note">The five original Skuldelev ships — 1,000 years old, recovered from the fjord. Allow 75 min.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">12:30pm</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Walk back to Roskilde station</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~1:10pm</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Train back to Copenhagen H</div>
+              <div class="tl-note">Arrive ~1:35pm. Collect bags from left luggage. You have 54 min before the Gothenburg train.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">2:29pm</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚂 Train to Gothenburg</div>
+              <div class="tl-note">Öresund Train 1082 · Conf: WTLWE42D · Refundable · Arriving 6:05pm</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">6:05pm</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Arrive Gothenburg — Hotel Odin</div>
+              <div class="tl-note">Odinsgatan 6. Dinner included tonight. Conf: 131-2692247.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 5: MON AUG 3 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-hdr">
+        <div class="day-badge"><span class="d-num">5</span><span class="d-lbl">Day</span></div>
+        <div class="day-meta">
+          <div class="day-date-str">Mon, Aug 3</div>
+          <div class="day-title-str">Full Day Gothenburg</div>
+          <span class="city-tag gbg">🇸🇪 Gothenburg</span>
+        </div>
+        <div class="day-arrow">›</div>
+      </div>
+      <div class="bp-div"><div class="bp-punch"></div><div class="bp-dashes"></div><div class="bp-punch"></div></div>
+      <div class="day-body">
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-time">Morning</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">Breakfast at Hotel Odin (included)</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~9:30am</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚶 Haga neighborhood</div>
+              <div class="tl-note">Gothenburg's historic workers' quarter — cobblestones, wooden houses, the best cinnamon buns in Sweden. This is a mandatory stop.</div>
+              <div class="walk-block">
+                <div class="walk-block-title">📍 What to see in Haga</div>
+                <div class="spots-scroll">
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Haga+Nygata+Gothenburg" target="_blank">📍 Haga Nygata (main café street)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Kronhuset+Gothenburg" target="_blank">📍 Kronhuset (oldest building in Sweden, 1643)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Feskekörka+Gothenburg" target="_blank">📍 Feskekörka (the "Fish Church" — Gothic fish market)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Trädgårdsföreningen+Gothenburg" target="_blank">📍 Trädgårdsföreningen park</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Sjömanskyrkan+Gothenburg" target="_blank">📍 Sjömanskyrkan (Seamen's Church)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~12pm</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Tram 11 to Saltholmen</div>
+              <div class="tl-note">~35 min ride to the end of the tram line. Buy Västtrafik ticket on the app or at the stop.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~12:45pm</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚶 Public ferry to Styrsö island</div>
+              <div class="tl-note">Get off at Bratten (northern terminal) — Café Öbergska is right there. The island is small (~2km long), easy and lovely to walk.</div>
+              <div class="walk-block">
+                <div class="walk-block-title">📍 Styrsö island</div>
+                <div class="spots-scroll">
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Café+Öbergska+Styrsö" target="_blank">📍 Café Öbergska garden</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Tångbaren+Styrsö" target="_blank">📍 Tångbaren (fish on a jetty)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Hästevik+Styrsö+Sweden" target="_blank">📍 Hästevik bay (swimming cove, west side)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Styrsö+island+Sweden" target="_blank">📍 Walk the island length (2km)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">Lunch</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Eat on the island</div>
+              <div class="tl-note">Café Öbergska for prawn sandwiches &amp; pastries, or Tångbaren for fish from their own boats right on the jetty. Both walk-in.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">Afternoon</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Ferry back to Saltholmen → Tram 11 → city</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">Evening</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Sauna at Hotel Odin + included dinner</div>
+              <div class="tl-note">Sauna and steam included for guests. Dinner included at the hotel — no need to go out tonight.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 6: TUE AUG 4 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-hdr">
+        <div class="day-badge travel"><span class="d-num">6</span><span class="d-lbl">Day</span></div>
+        <div class="day-meta">
+          <div class="day-date-str">Tue, Aug 4</div>
+          <div class="day-title-str">Gothenburg → Stockholm</div>
+          <span class="city-tag travel">🚂→ Stockholm</span>
+        </div>
+        <div class="day-arrow">›</div>
+      </div>
+      <div class="bp-div"><div class="bp-punch"></div><div class="bp-dashes"></div><div class="bp-punch"></div></div>
+      <div class="day-body">
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-time">Early</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">Express checkout Hotel Odin</div>
+              <div class="tl-note">Checkout officially 11am, but train at 9:19am. Settle your bill and leave bags the night before, or do express checkout on the way out.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">9:19am</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚂 SJ X2000 to Stockholm Central</div>
+              <div class="tl-note">Train 430 · Conf: WMARTA4B · Arrives 1:36pm. Scenic ride through Swedish countryside.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">1:36pm</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Arrive Stockholm Central</div>
+              <div class="tl-note">Short walk or T-bana (metro) to At Six. Check-in from 3pm — drop bags first.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">Afternoon</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚶 Brunkebergstorg + Gamla Stan</div>
+              <div class="tl-note">Your hotel sits on Brunkebergstorg — step outside and start exploring. Gamla Stan (Old Town) is a 10-min walk across Centralbron bridge.</div>
+              <div class="walk-block">
+                <div class="walk-block-title">📍 Stockholm first afternoon</div>
+                <div class="spots-scroll">
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Brunkebergstorg+Stockholm" target="_blank">📍 Brunkebergstorg (your square)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Stortorget+Gamla+Stan+Stockholm" target="_blank">📍 Stortorget — the great square of Gamla Stan</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Mårten+Trotzigs+gränd+Stockholm" target="_blank">📍 Mårten Trotzigs gränd (90cm-wide alley)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Stockholm+Royal+Palace" target="_blank">📍 Royal Palace (Kungliga Slottet)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Storkyrkan+Stockholm" target="_blank">📍 Storkyrkan (Stockholm Cathedral)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Riddarholmskyrkan+Stockholm" target="_blank">📍 Riddarholmskyrkan (medieval island church)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Västerlånggatan+Stockholm" target="_blank">📍 Västerlånggatan (main Gamla Stan street)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">Evening</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Casual dinner</div>
+              <div class="tl-note">Walk-in anywhere near Gamla Stan or the hotel. Or head to Blanche &amp; Hierta wine bar at At Six and use part of your $100 credit.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 7: WED AUG 5 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-hdr">
+        <div class="day-badge"><span class="d-num">7</span><span class="d-lbl">Day</span></div>
+        <div class="day-meta">
+          <div class="day-date-str">Wed, Aug 5</div>
+          <div class="day-title-str">Djurgården — Vasa + Skansen</div>
+          <span class="city-tag sto">🇸🇪 Stockholm</span>
+        </div>
+        <div class="day-arrow">›</div>
+      </div>
+      <div class="bp-div"><div class="bp-punch"></div><div class="bp-dashes"></div><div class="bp-punch"></div></div>
+      <div class="day-body">
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-time">Morning</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">Breakfast at At Six (included)</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">8:30am</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Arrive Vasa Museum</div>
+              <div class="tl-note">Galärvarvsvägen 14, Djurgården. Opens 8:30am in summer. No booking needed — pay 170 SEK/adult by card. Bring a layer — kept at 18°C inside. Allow 2–3 hours.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~11:30am</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚶 Walk to Skansen + other Djurgården spots</div>
+              <div class="tl-note">Skansen is 5 min walk from Vasa. But there are other beautiful things on this island worth a detour.</div>
+              <div class="walk-block">
+                <div class="walk-block-title">📍 Also on Djurgården</div>
+                <div class="spots-scroll">
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Rosendals+Trädgård+Stockholm" target="_blank">📍 Rosendals Trädgård (biodynamic garden café)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Djurgårdsbrunnsviken+canal+Stockholm" target="_blank">📍 Djurgårdsbrunnsviken canal walk</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Prins+Eugens+Waldemarsudde+Stockholm" target="_blank">📍 Waldemarsudde (manor house art museum)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~12pm</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Skansen open-air museum</div>
+              <div class="tl-note">Djurgårdsslätten 49–51. Walk-in, buy by card. Lunch inside Skansen. Allow 3–4 hours — don't try to see everything, just wander and let it breathe.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~4pm</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚶 Back in the city — Östermalm area</div>
+              <div class="walk-block">
+                <div class="walk-block-title">📍 Östermalm worth seeing</div>
+                <div class="spots-scroll">
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Östermalms+Saluhall+Stockholm" target="_blank">📍 Östermalm Saluhallen (beautiful 1889 food market)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Humlegården+park+Stockholm" target="_blank">📍 Humlegården park</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Stureplan+Stockholm" target="_blank">📍 Stureplan (lively city square)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">Evening</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Dinner at Hermans</div>
+              <div class="tl-note">Fjällgatan 23B, Södermalm. Vegetarian buffet, waterfront terrace with stunning Stockholm views. Walk-in, no reservation needed.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 8: THU AUG 6 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-hdr">
+        <div class="day-badge"><span class="d-num">8</span><span class="d-lbl">Day</span></div>
+        <div class="day-meta">
+          <div class="day-date-str">Thu, Aug 6</div>
+          <div class="day-title-str">Vaxholm Archipelago + Jewish Museum</div>
+          <span class="city-tag sto">🇸🇪 Stockholm</span>
+        </div>
+        <div class="day-arrow">›</div>
+      </div>
+      <div class="bp-div"><div class="bp-punch"></div><div class="bp-dashes"></div><div class="bp-punch"></div></div>
+      <div class="day-body">
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-time">Morning</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">Breakfast at At Six (included)</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~9am</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Waxholmsbolaget ferry from Strömkajen</div>
+              <div class="tl-note">Walk to Strömkajen pier (near Grand Hotel). Public ferry — pay by card on board, no advance booking. ~1 hour through the inner archipelago to Vaxholm.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~10am</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚶 Explore Vaxholm</div>
+              <div class="tl-note">A gem of a Swedish town — pastel wooden houses, a dramatic fortress across the water, and a lovely harbor. Everything is within easy walking distance.</div>
+              <div class="walk-block">
+                <div class="walk-block-title">📍 What to see in Vaxholm</div>
+                <div class="spots-scroll">
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Vaxholm+Fortress+Sweden" target="_blank">📍 Vaxholm Fortress (views from harbor)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Hamngatan+Vaxholm" target="_blank">📍 Hamngatan (wooden house street)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Vaxholm+church+Sweden" target="_blank">📍 Church of Vaxholm (white wooden church)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Rådhuset+Vaxholm" target="_blank">📍 Town Hall (1804, on harbor square)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Norrhamnen+Vaxholm" target="_blank">📍 North harbor promenade</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">Lunch</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Waterfront lunch in Vaxholm</div>
+              <div class="tl-note">Several harbor restaurants — look for fish options. Relax and enjoy the view.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~3pm</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Ferry back to Strömkajen</div>
+              <div class="tl-note">Same public ferry, return trip. ~1 hour scenic ride back through the islands.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~4pm</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Jewish Museum Stockholm</div>
+              <div class="tl-note">Hallandsgatan 2, Södermalm. Walk or T-bana (1 stop). Small focused museum, ~1 hour. Walk-in.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">~5:30pm</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">🚶 Wander Södermalm</div>
+              <div class="tl-note">One of Stockholm's most beloved neighborhoods. Great views, independent shops, and a completely different feel from Gamla Stan.</div>
+              <div class="walk-block">
+                <div class="walk-block-title">📍 Södermalm highlights</div>
+                <div class="spots-scroll">
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Fjällgatan+Stockholm" target="_blank">📍 Fjällgatan (famous viewpoint — all of Stockholm below)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Monteliusvägen+Stockholm" target="_blank">📍 Monteliusvägen (500m cliff walk, breathtaking)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Mariatorget+Stockholm" target="_blank">📍 Mariatorget (beautiful tree-lined square)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=SoFo+Södermalm+Stockholm" target="_blank">📍 SoFo (independent cafés, shops)</a>
+                  <a class="spot-pill" href="https://www.google.com/maps/search/?api=1&query=Fotografiska+Museum+Stockholm" target="_blank">📍 Fotografiska (photo museum, Bistro open)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">Evening</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Easy last dinner + pack for tomorrow</div>
+              <div class="tl-note">Hermans is right there on Fjällgatan. Or walk back to At Six and use remaining $100 credit at Blanche &amp; Hierta. Early departure tomorrow — check out by 8:30am.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 9: FRI AUG 7 -->
+    <div class="day-card" onclick="toggleDay(this)">
+      <div class="day-hdr">
+        <div class="day-badge travel"><span class="d-num">9</span><span class="d-lbl">Day</span></div>
+        <div class="day-meta">
+          <div class="day-date-str">Fri, Aug 7</div>
+          <div class="day-title-str">Fly Home</div>
+          <span class="city-tag travel">✈️ ARN → EWR</span>
+        </div>
+        <div class="day-arrow">›</div>
+      </div>
+      <div class="bp-div"><div class="bp-punch"></div><div class="bp-dashes"></div><div class="bp-punch"></div></div>
+      <div class="day-body">
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-time">7am</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-head">Quick breakfast if time, then check out</div>
+              <div class="tl-note">At Six checkout officially 12pm — request early checkout at front desk the night before. You need to be out by 8:30am.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">8:30am</div>
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-head">Head to Arlanda Airport (ARN)</div>
+              <div class="tl-note">Arlanda Express from Stockholm Central takes ~20 min. Or taxi (~40 min, allow more time). Be at ARN by 9:15am for 10:45am departure.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">10:45am</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">✈️ SK903 departs ARN</div>
+              <div class="tl-note">SAS · A330-300 · Nonstop to Newark</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">1:15pm</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-head">Land EWR 🏠</div>
+              <div class="tl-note">Home well before Shabbat. Welcome back!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end page-inner -->
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: BOOKINGS
+════════════════════════════════════════ -->
+<div class="page" id="pg-bookings">
+  <div class="pg-header">
+    <div class="pg-title">Bookings</div>
+    <div class="pg-sub">Tap any confirmation number to copy</div>
+  </div>
+  <div class="page-inner">
+
+    <!-- FLIGHTS -->
+    <div class="bk-section">
+      <div class="bk-section-title">✈️ Flights</div>
+      <div class="bk-card">
+        <div class="bk-card-top">
+          <div class="bk-icon">✈️</div>
+          <div>
+            <div class="bk-name">Outbound — Air France</div>
+            <div class="bk-when">Wed Jul 29 · EWR 11:55pm → CPH Thu Jul 30 10:55pm</div>
+          </div>
+        </div>
+        <div class="bk-row"><span class="bk-row-icon">✈️</span> AF065: EWR → CDG (A350-900) departs 11:55pm, arrives 1:10pm</div>
+        <div class="bk-row"><span class="bk-row-icon">✈️</span> AF1350: CDG → CPH (A220-300) departs 9:00pm, arrives 10:55pm</div>
+        <div class="bk-row"><span class="bk-row-icon">⚠️</span> Paris layover ~8 hours — see Day 1 for the plan</div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-card-top">
+          <div class="bk-icon">✈️</div>
+          <div>
+            <div class="bk-name">Return — SAS</div>
+            <div class="bk-when">Fri Aug 7 · ARN 10:45am → EWR 1:15pm</div>
+          </div>
+        </div>
+        <div class="bk-row"><span class="bk-row-icon">✈️</span> SK903 · A330-300 · Nonstop</div>
+        <div class="bk-row"><span class="bk-row-icon">⚠️</span> Leave At Six by 8:30am · Request early checkout night before</div>
+      </div>
+    </div>
+
+    <!-- TRAINS -->
+    <div class="bk-section">
+      <div class="bk-section-title">🚂 Trains</div>
+      <div class="bk-card">
+        <div class="bk-card-top">
+          <div class="bk-icon">🚂</div>
+          <div>
+            <div class="bk-name">Copenhagen → Gothenburg</div>
+            <div class="bk-when">Sun Aug 2 · 2:29pm – 6:05pm · Refundable</div>
+          </div>
+        </div>
+        <div class="bk-conf" onclick="copyText('WTLWE42D', this)"><span>WTLWE42D</span><span class="copy-icon">📋</span></div>
+        <div class="bk-row"><span class="bk-row-icon">🚂</span> Öresund Train 1082 · 2nd class</div>
+        <div class="bk-row"><span class="bk-row-icon">⚠️</span> Drop bags at DSB left luggage Copenhagen H before Roskilde trip. Collect after.</div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-card-top">
+          <div class="bk-icon">🚂</div>
+          <div>
+            <div class="bk-name">Gothenburg → Stockholm</div>
+            <div class="bk-when">Tue Aug 4 · 9:19am – 1:36pm</div>
+          </div>
+        </div>
+        <div class="bk-conf" onclick="copyText('WMARTA4B', this)"><span>WMARTA4B</span><span class="copy-icon">📋</span></div>
+        <div class="bk-row"><span class="bk-row-icon">🚂</span> SJ X2000 Train 430 · 2nd class</div>
+        <div class="bk-warning">⚠️ Checkout Hotel Odin officially 11am — but train at 9:19am. Do express checkout the night before.</div>
+      </div>
+    </div>
+
+    <!-- HOTELS -->
+    <div class="bk-section">
+      <div class="bk-section-title">🏨 Hotels</div>
+      <div class="bk-card">
+        <div class="bk-card-top">
+          <div class="bk-icon">🏨</div>
+          <div>
+            <div class="bk-name">NH Collection Copenhagen</div>
+            <div class="bk-when">Jul 30 – Aug 2 · 3 nights · Free cancel until Jul 28</div>
+          </div>
+        </div>
+        <div class="bk-conf" onclick="copyText('35500SG025800', this)"><span>35500SG025800</span><span class="copy-icon">📋</span></div>
+        <div class="bk-row"><span class="bk-row-icon">📍</span> Strandgade 7, Christianshavn</div>
+        <div class="bk-row"><span class="bk-row-icon">📞</span> +45 33 96 98 00</div>
+        <div class="bk-credit">✅ Chase benefits: Daily breakfast for 2 · $100 property credit · WiFi</div>
+        <div class="bk-warning">⚠️ Call hotel to request double/king bed configuration before arrival</div>
+        <div class="bk-links">
+          <a class="bk-btn green" href="https://www.google.com/maps/dir/?api=1&destination=Strandgade+7+Copenhagen" target="_blank">📍 Directions</a>
+          <a class="bk-btn" href="tel:+4533969800">📞 Call hotel</a>
+        </div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-card-top">
+          <div class="bk-icon">🏨</div>
+          <div>
+            <div class="bk-name">Home Hotel Odin</div>
+            <div class="bk-when">Aug 2 – 4 · 2 nights · NON-REFUNDABLE</div>
+          </div>
+        </div>
+        <div class="bk-conf" onclick="copyText('131-2692247', this)"><span>131-2692247</span><span class="copy-icon">📋</span></div>
+        <div class="bk-row"><span class="bk-row-icon">📍</span> Odinsgatan 6, Gothenburg</div>
+        <div class="bk-credit">✅ Includes: Breakfast + dinner + fika daily · Sauna &amp; steam · Rooftop</div>
+        <div class="bk-links">
+          <a class="bk-btn green" href="https://www.google.com/maps/dir/?api=1&destination=Odinsgatan+6+Gothenburg+Sweden" target="_blank">📍 Directions</a>
+        </div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-card-top">
+          <div class="bk-icon">🏨</div>
+          <div>
+            <div class="bk-name">At Six · Stockholm</div>
+            <div class="bk-when">Aug 4 – 7 · 3 nights · NON-REFUNDABLE</div>
+          </div>
+        </div>
+        <div class="bk-conf" onclick="copyText('70728SG348344', this)"><span>70728SG348344</span><span class="copy-icon">📋</span></div>
+        <div class="bk-row"><span class="bk-row-icon">📍</span> Brunkebergstorg 6, Stockholm</div>
+        <div class="bk-row"><span class="bk-row-icon">📞</span> +46 8 578 828 00</div>
+        <div class="bk-credit">✅ Chase benefits: Daily breakfast for 2 · $100 property credit<br>Use credit at Blanche &amp; Hierta wine bar or Cocktail Bar — charge to room</div>
+        <div class="bk-warning">⚠️ Fly Aug 7 at 10:45am — request early checkout (by 8:30am) night before</div>
+        <div class="bk-links">
+          <a class="bk-btn green" href="https://www.google.com/maps/dir/?api=1&destination=Brunkebergstorg+6+Stockholm" target="_blank">📍 Directions</a>
+          <a class="bk-btn" href="tel:+4685788 2800">📞 Call hotel</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCES -->
+    <div class="bk-section">
+      <div class="bk-section-title">⭐ Experiences</div>
+      <div class="bk-card">
+        <div class="bk-card-top">
+          <div class="bk-icon">🚲</div>
+          <div>
+            <div class="bk-name">Tropical Bikes Highlights Tour</div>
+            <div class="bk-when">Fri Jul 31 · 11:00am – 2:00pm</div>
+          </div>
+        </div>
+        <div class="bk-conf" onclick="copyText('358436302', this)"><span>#358436302</span><span class="copy-icon">📋</span></div>
+        <div class="bk-row"><span class="bk-row-icon">📍</span> Vester Voldgade 2A, Copenhagen</div>
+        <div class="bk-row"><span class="bk-row-icon">💰</span> DKK 782.28 paid · 2 adults + helmets</div>
+        <div class="bk-warning">⚠️ Arrive 10:45am — must check in 15 min early. 24hr cancellation policy.</div>
+        <div class="bk-links">
+          <a class="bk-btn green" href="https://www.google.com/maps/dir/?api=1&destination=Vester+Voldgade+2A+Copenhagen" target="_blank">📍 Directions</a>
+        </div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-card-top">
+          <div class="bk-icon">🍽️</div>
+          <div>
+            <div class="bk-name">Høst Restaurant</div>
+            <div class="bk-when">Fri Jul 31 · 6:00pm – 8:15pm · 2 guests</div>
+          </div>
+        </div>
+        <div class="bk-conf" onclick="copyText('14453874', this)"><span>#14453874</span><span class="copy-icon">📋</span></div>
+        <div class="bk-row"><span class="bk-row-icon">📍</span> Nørre Farimagsgade 41, Copenhagen</div>
+        <div class="bk-row"><span class="bk-row-icon">✅</span> Dietary notes on file: no shellfish, no pork</div>
+        <div class="bk-row"><span class="bk-row-icon">📞</span> hoest@cofoco.dk · +45 89938409</div>
+        <div class="bk-warning">⚠️ Reconfirmation email arrives ~Jul 29 — MUST respond to hold reservation. Cancel before 1pm day-of (DKK 250/person no-show fee).</div>
+        <div class="bk-links">
+          <a class="bk-btn green" href="https://www.google.com/maps/dir/?api=1&destination=Nørre+Farimagsgade+41+Copenhagen" target="_blank">📍 Directions</a>
+          <a class="bk-btn" href="mailto:hoest@cofoco.dk">✉️ Email</a>
+        </div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-card-top">
+          <div class="bk-icon">🍹</div>
+          <div>
+            <div class="bk-name">ROOF Bar &amp; Lounge</div>
+            <div class="bk-when">Sat Aug 1 · 3:00pm – 5:00pm · 2 guests</div>
+          </div>
+        </div>
+        <div class="bk-row"><span class="bk-row-icon">📍</span> Strandgade 7 — NH Collection rooftop (just take the elevator up)</div>
+        <div class="bk-row"><span class="bk-row-icon">💰</span> Use $100 Chase property credit — charge to room</div>
+        <div class="bk-row"><span class="bk-row-icon">⏰</span> Table is yours for 2 hours (until 5pm)</div>
+        <div class="bk-credit">✅ $100 NH Collection credit — use here. Order anything, charge to room.</div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-card-top">
+          <div class="bk-icon">⛵</div>
+          <div>
+            <div class="bk-name">Viking Ship Museum Sailing</div>
+            <div class="bk-when">Sun Aug 2 · 10:15am – 11:15am · 2 adults</div>
+          </div>
+        </div>
+        <div class="bk-conf" onclick="copyText('1120806', this)"><span>Order #1120806</span><span class="copy-icon">📋</span></div>
+        <div class="bk-row"><span class="bk-row-icon">📍</span> Vindeboder 12, Roskilde (Viking Ship Museum)</div>
+        <div class="bk-row"><span class="bk-row-icon">💰</span> DKK 593 paid (~$57) · includes museum entry</div>
+        <div class="bk-row"><span class="bk-row-icon">📱</span> Tickets are PDF attachments in the booking email — show on phone</div>
+        <div class="bk-warning">⚠️ Bring a warm waterproof layer — always colder on the water. No refund if you choose not to go; museum refunds only if they cancel for safety.</div>
+        <div class="bk-links">
+          <a class="bk-btn green" href="https://www.google.com/maps/dir/?api=1&destination=Viking+Ship+Museum+Roskilde+Denmark" target="_blank">📍 Directions</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: EAT
+════════════════════════════════════════ -->
+<div class="page" id="pg-eat">
+  <div class="pg-header">
+    <div class="pg-title">Where to Eat</div>
+    <div class="pg-sub">Unbooked meals — fish &amp; vegetarian focused</div>
+  </div>
+  <div class="page-inner">
+
+    <div class="rest-city">🇩🇰 Copenhagen</div>
+
+    <div class="rest-card">
+      <div class="rest-top">
+        <div class="rest-name">Torvehallerne</div>
+        <div class="rest-when-tag">Sat Aug 1 · Midday</div>
+      </div>
+      <div class="rest-desc">Copenhagen's beautiful covered food market near Nørreport. Two giant glass halls with vendors selling everything from smoked fish and open-faced sandwiches to pastries and coffee. On Shabbat you're just wandering and absorbing — no purchasing needed to enjoy it.</div>
+      <span class="diet-tag">Fish</span><span class="diet-tag">Vegetarian</span><span class="diet-tag">Pastries</span>
+      <div class="rest-links">
+        <a class="rest-btn" href="https://torvehallernekbh.dk" target="_blank">↗ Website</a>
+        <a class="rest-btn maps" href="https://www.google.com/maps/dir/?api=1&destination=Torvehallerne+Copenhagen" target="_blank">📍 Directions</a>
+      </div>
+    </div>
+
+    <div class="rest-card">
+      <div class="rest-top">
+        <div class="rest-name">Islands Brygge Havnebad</div>
+        <div class="rest-when-tag">Sat Aug 1 · After Shabbat</div>
+      </div>
+      <div class="rest-desc">Not food — but this is one of the most magical things you can do in Copenhagen. A public outdoor swimming harbor built right into the canal, with platforms and diving boards and Copenhageners of all ages in the water on summer evenings. Free, 15-min walk from your hotel. Open late in summer.</div>
+      <div class="rest-note">⭐ After Shabbat ends at ~9:10pm it'll still be light outside. A memorable way to end the day.</div>
+      <div class="rest-links">
+        <a class="rest-btn maps" href="https://www.google.com/maps/dir/?api=1&destination=Islands+Brygge+Havnebad+Copenhagen" target="_blank">📍 Directions</a>
+      </div>
+    </div>
+
+    <div class="rest-city">🇸🇪 Gothenburg (Styrsö Island)</div>
+
+    <div class="rest-card">
+      <div class="rest-top">
+        <div class="rest-name">Café Öbergska</div>
+        <div class="rest-when-tag">Mon Aug 3 · Lunch</div>
+      </div>
+      <div class="rest-desc">A charming garden café near Styrsö Bratten ferry terminal, set in a picturesque white-picket-fenced herb garden with vintage armchairs and a relaxed island atmosphere. Known for prawn sandwiches (räksmörgås), pastries, coffee, and a small ice cream parlor. The vibe is exactly what you want on a Swedish island afternoon.</div>
+      <span class="diet-tag">Fish ✓</span><span class="diet-tag">Pastries</span><span class="diet-tag">Coffee</span>
+      <div class="rest-links">
+        <a class="rest-btn maps" href="https://www.google.com/maps/search/?api=1&query=Café+Öbergska+Styrsö+Gothenburg" target="_blank">📍 Find on map</a>
+      </div>
+    </div>
+
+    <div class="rest-card">
+      <div class="rest-top">
+        <div class="rest-name">Tångbaren</div>
+        <div class="rest-when-tag">Mon Aug 3 · Lunch</div>
+      </div>
+      <div class="rest-desc">A proper lunch restaurant built on a jetty over the sea, with most of the fish and seafood coming directly from Styrsö's own fishing boats. If you want a sit-down lunch with a plate of fresh fish and sweeping archipelago views, this is the one. Walk-in.</div>
+      <span class="diet-tag">Fish ✓</span><span class="diet-tag">Seafood</span>
+      <div class="rest-note">⚠️ Note: their fish is excellent but the menu may include shellfish — just ask what's available without shellfish.</div>
+      <div class="rest-links">
+        <a class="rest-btn maps" href="https://www.google.com/maps/search/?api=1&query=Tångbaren+Styrsö+Sweden" target="_blank">📍 Find on map</a>
+      </div>
+    </div>
+
+    <div class="rest-city">🇸🇪 Stockholm</div>
+
+    <div class="rest-card">
+      <div class="rest-top">
+        <div class="rest-name">Hermans</div>
+        <div class="rest-when-tag">Wed Aug 5 + Thu Aug 6 · Dinner</div>
+      </div>
+      <div class="rest-desc">One of Stockholm's most beloved restaurants — a fully vegetarian buffet on a waterfront terrace in Södermalm with a spectacular view of Gamla Stan and the city skyline. Generous spread of hot and cold vegetarian dishes, very relaxed atmosphere, genuinely good food. No reservation needed. One of the best-value dinners in Stockholm.</div>
+      <span class="diet-tag">Fully Vegetarian ✓</span><span class="diet-tag">No pork ✓</span><span class="diet-tag">No shellfish ✓</span>
+      <div class="rest-links">
+        <a class="rest-btn" href="https://hermans.se" target="_blank">↗ Website</a>
+        <a class="rest-btn maps" href="https://www.google.com/maps/dir/?api=1&destination=Hermans+Fjällgatan+23B+Stockholm" target="_blank">📍 Directions</a>
+      </div>
+    </div>
+
+    <div class="rest-card">
+      <div class="rest-top">
+        <div class="rest-name">Bajit Kaffe</div>
+        <div class="rest-when-tag">Any day · Daytime only</div>
+      </div>
+      <div class="rest-desc">A dairy café at the Stockholm Jewish Community Centre, kosher certified, serving breakfast, coffee, lunch, and cakes. A meaningful and delicious pitstop — particularly nice on a day when you're already in the Östermalm area or visiting the synagogue neighborhood. Open Mon–Thu until 5:30pm, Fri until 3pm.</div>
+      <span class="diet-tag">Kosher ✓</span><span class="diet-tag">Dairy</span><span class="diet-tag">Daytime only</span>
+      <div class="rest-links">
+        <a class="rest-btn maps" href="https://www.google.com/maps/dir/?api=1&destination=Nybrogatan+19+Stockholm" target="_blank">📍 Directions (Nybrogatan 19)</a>
+      </div>
+    </div>
+
+    <div class="rest-card">
+      <div class="rest-top">
+        <div class="rest-name">Blanche &amp; Hierta · At Six</div>
+        <div class="rest-when-tag">Any evening · Your hotel</div>
+      </div>
+      <div class="rest-desc">The wine bar inside At Six, open all summer when the main Dining Room is on summer break. Impressive wine list, small plates, beautiful hotel setting. The ideal way to use your $100 Chase property credit — order wine and food, charge to the room, it comes off your bill automatically.</div>
+      <span class="diet-tag">Fish &amp; Veg options</span><span class="diet-tag">$100 credit here</span>
+      <div class="rest-note">✅ Charge to room to use your $100 At Six property credit. Works at Blanche &amp; Hierta, Cocktail Bar, and room service.</div>
+      <div class="rest-links">
+        <a class="rest-btn" href="https://hotelatsix.com/stockholm-restaurants-bars" target="_blank">↗ At Six dining</a>
+        <a class="rest-btn maps" href="https://www.google.com/maps/dir/?api=1&destination=Brunkebergstorg+6+Stockholm" target="_blank">📍 At Six (your hotel)</a>
+      </div>
+    </div>
+
+    <div class="rest-card">
+      <div class="rest-top">
+        <div class="rest-name">Gamla Stan neighborhood</div>
+        <div class="rest-when-tag">Tue Aug 4 · First evening</div>
+      </div>
+      <div class="rest-desc">After your afternoon wandering Gamla Stan you'll be in the heart of it — dozens of restaurants on Västerlånggatan and the surrounding streets. Look for anything with a strong fish menu or a cozy Swedish smörgåsbord feel. Casual, walk-in, let the evening guide you. No need to pre-plan.</div>
+      <span class="diet-tag">Fish options easy to find</span>
+      <div class="rest-links">
+        <a class="rest-btn maps" href="https://www.google.com/maps/search/?api=1&query=restaurants+Gamla+Stan+Stockholm" target="_blank">📍 Browse Gamla Stan restaurants</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: INFO
+════════════════════════════════════════ -->
+<div class="page" id="pg-info">
+  <div class="pg-header">
+    <div class="pg-title">Good to Know</div>
+    <div class="pg-sub">Practical info for the whole trip</div>
+  </div>
+  <div class="page-inner">
+
+    <div class="info-section" onclick="toggleInfo(this)">
+      <div class="info-section-hdr">
+        <div class="info-section-hdr-left">
+          <div class="info-icon">✡️</div>
+          <div class="info-title">Shabbat Times</div>
+        </div>
+        <div class="info-arrow">›</div>
+      </div>
+      <div class="info-body">
+        <div class="info-row"><strong>Copenhagen · Fri Jul 31</strong><br>Candle lighting: ~9:10pm · Shabbat ends Sat Aug 1: ~9:10pm</div>
+        <div class="info-row"><strong>Stockholm · Fri Aug 7</strong><br>You're flying home — departure 10:45am, landing 1:15pm EWR. Home well before Shabbat.</div>
+        <div class="info-row"><span class="info-tag purple">Note</span> Sunset in late July Copenhagen and Stockholm is around 9:30pm. It never gets truly dark. Candle lighting is at sundown — use MyZmanim.com for exact times if needed.</div>
+      </div>
+    </div>
+
+    <div class="info-section" onclick="toggleInfo(this)">
+      <div class="info-section-hdr">
+        <div class="info-section-hdr-left">
+          <div class="info-icon">💳</div>
+          <div class="info-title">Hotel Credits ($200 total)</div>
+        </div>
+        <div class="info-arrow">›</div>
+      </div>
+      <div class="info-body">
+        <div class="info-row"><strong>NH Collection Copenhagen — $100</strong><br>Use at <strong>ROOF Bar &amp; Lounge</strong> · Sat Aug 1, 3–5pm (already booked). Charge to room — credit applies automatically at checkout.</div>
+        <div class="info-row"><strong>At Six Stockholm — $100</strong><br>Use at <strong>Blanche &amp; Hierta</strong> wine bar or <strong>Cocktail Bar</strong> any evening (Dining Room is on summer break). Always charge to room — never pay separately at the bar.</div>
+        <div class="info-row"><span class="info-tag green">Tip</span> Credits do not apply to room rate, taxes, fees, or gratuities. Food and drinks only.</div>
+      </div>
+    </div>
+
+    <div class="info-section" onclick="toggleInfo(this)">
+      <div class="info-section-hdr">
+        <div class="info-section-hdr-left">
+          <div class="info-icon">🚇</div>
+          <div class="info-title">Getting Around</div>
+        </div>
+        <div class="info-arrow">›</div>
+      </div>
+      <div class="info-body">
+        <div class="info-row"><strong>🇩🇰 Copenhagen Metro</strong><br>Buy tickets at machines or the DOT app. Single ticket ~DKK 26. Your hotel is on Christianshavn station (M1/M2). Nørreport is the central hub.</div>
+        <div class="info-row"><strong>🇩🇰 Roskilde train</strong><br>Regular DSB train from Copenhagen H. Buy at machines or DSB app, pay by card. ~25 min journey.</div>
+        <div class="info-row"><strong>🇸🇪 Gothenburg trams</strong><br>Västtrafik app or card. Tram 11 to Saltholmen for the ferry.</div>
+        <div class="info-row"><strong>🇸🇪 Styrsö ferry (Gothenburg)</strong><br>Styrsöbolaget public ferry from Saltholmen. Covered by Västtrafik ticket. Get off at Bratten (northern stop).</div>
+        <div class="info-row"><strong>🇸🇪 Stockholm T-bana</strong><br>Buy SL Access card at Pressbyrån shops or T-Centralen machines. Single ticket ~35 SEK.</div>
+        <div class="info-row"><strong>🇸🇪 Vaxholm ferry (Stockholm)</strong><br>Waxholmsbolaget from Strömkajen pier (near Grand Hotel). Pay by card on board — no advance booking. ~1 hour to Vaxholm.</div>
+        <div class="info-row"><strong>🇸🇪 Arlanda Express</strong><br>Train from Stockholm Central to Arlanda Airport, ~20 min. Buy at station. Depart by 9:15am for 10:45am flight on Aug 7.</div>
+      </div>
+    </div>
+
+    <div class="info-section" onclick="toggleInfo(this)">
+      <div class="info-section-hdr">
+        <div class="info-section-hdr-left">
+          <div class="info-icon">🗣️</div>
+          <div class="info-title">Useful Phrases</div>
+        </div>
+        <div class="info-arrow">›</div>
+      </div>
+      <div class="info-body">
+        <div class="info-row"><strong>Danish 🇩🇰</strong></div>
+        <table class="phrase-table">
+          <tr><td>Thank you</td><td>Tak</td><td>tahg</td></tr>
+          <tr><td>Excuse me</td><td>Undskyld</td><td>oon-skyl</td></tr>
+          <tr><td>Please</td><td>Vær så venlig</td><td>vair so ven-li</td></tr>
+          <tr><td>The bill please</td><td>Regningen, tak</td><td>rye-nin-en tak</td></tr>
+          <tr><td>No pork</td><td>Ingen svinekød</td><td>ing-en sveen-khøth</td></tr>
+          <tr><td>No shellfish</td><td>Ingen skaldyr</td><td>ing-en skel-dür</td></tr>
+        </table>
+        <div class="info-row mt8"><strong>Swedish 🇸🇪</strong></div>
+        <table class="phrase-table">
+          <tr><td>Thank you</td><td>Tack</td><td>tahk</td></tr>
+          <tr><td>Excuse me</td><td>Ursäkta</td><td>oor-sek-ta</td></tr>
+          <tr><td>Please</td><td>Snälla</td><td>snell-ah</td></tr>
+          <tr><td>The bill please</td><td>Notan, tack</td><td>noo-tan tahk</td></tr>
+          <tr><td>No pork</td><td>Inget fläskkött</td><td>ing-et flesk-shut</td></tr>
+          <tr><td>No shellfish</td><td>Inga skaldjur</td><td>ing-ah skal-yoor</td></tr>
+        </table>
+        <div class="info-row mt8"><span class="info-tag">Note</span> Nearly everyone in Scandinavia speaks excellent English. These phrases are a courtesy, not a necessity.</div>
+      </div>
+    </div>
+
+    <div class="info-section" onclick="toggleInfo(this)">
+      <div class="info-section-hdr">
+        <div class="info-section-hdr-left">
+          <div class="info-icon">💰</div>
+          <div class="info-title">Money &amp; Tipping</div>
+        </div>
+        <div class="info-arrow">›</div>
+      </div>
+      <div class="info-body">
+        <div class="info-row"><strong>Currency</strong><br>🇩🇰 Denmark: Danish Krone (DKK) · ~10 DKK = $1<br>🇸🇪 Sweden: Swedish Krona (SEK) · ~10 SEK = $1</div>
+        <div class="info-row"><strong>Cash</strong><br>Almost entirely cashless. Cards accepted everywhere — including public ferries and transit. Chase Sapphire Reserve has no foreign transaction fees.</div>
+        <div class="info-row"><strong>Tipping</strong><br>Not expected in Scandinavia. Service is included in all restaurant prices. If the service was exceptional, rounding up or leaving 5–10% is appreciated but never required.</div>
+        <div class="info-row"><span class="info-tag amber">Note</span> Høst and any tasting menu: gratuity is not included in the Chase property credit so tip separately if you choose to.</div>
+      </div>
+    </div>
+
+    <div class="info-section" onclick="toggleInfo(this)">
+      <div class="info-section-hdr">
+        <div class="info-section-hdr-left">
+          <div class="info-icon">🌡️</div>
+          <div class="info-title">Weather</div>
+        </div>
+        <div class="info-arrow">›</div>
+      </div>
+      <div class="info-body">
+        <div class="info-row"><strong>Copenhagen</strong> (Jul 30 – Aug 2)<br>18–22°C (65–72°F). Some rain possible. Long golden evenings — sunset after 9pm.</div>
+        <div class="info-row"><strong>Gothenburg</strong> (Aug 2–4)<br>16–20°C (61–68°F). Wetter than Copenhagen. Bring a light rain jacket.</div>
+        <div class="info-row"><strong>Stockholm</strong> (Aug 4–7)<br>18–24°C (65–75°F). Best weather of the trip — warm, long light evenings.</div>
+        <div class="info-row"><span class="info-tag amber">Viking sailing</span> Always bring a warm waterproof layer on Aug 2 — always colder on the water than on land.</div>
+      </div>
+    </div>
+
+    <div class="info-section" onclick="toggleInfo(this)">
+      <div class="info-section-hdr">
+        <div class="info-section-hdr-left">
+          <div class="info-icon">🆘</div>
+          <div class="info-title">Emergency Contacts</div>
+        </div>
+        <div class="info-arrow">›</div>
+      </div>
+      <div class="info-body">
+        <div class="info-row"><strong>Emergency (all Scandinavia)</strong><br><a href="tel:112">📞 112</a></div>
+        <div class="info-row"><strong>US Embassy Copenhagen</strong><br><a href="tel:+4533417100">📞 +45 33 41 71 00</a></div>
+        <div class="info-row"><strong>US Embassy Stockholm</strong><br><a href="tel:+4687835300">📞 +46 8 783 53 00</a></div>
+        <div class="info-row"><strong>NH Collection Copenhagen</strong><br><a href="tel:+4533969800">📞 +45 33 96 98 00</a></div>
+        <div class="info-row"><strong>At Six Stockholm</strong><br><a href="tel:+4685788 2800">📞 +46 8 578 828 00</a></div>
+        <div class="info-row"><strong>Høst Restaurant</strong><br><a href="tel:+4589938409">📞 +45 89938409</a> · <a href="mailto:hoest@cofoco.dk">hoest@cofoco.dk</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- end .pages -->
+
+<!-- BOTTOM NAV -->
+<nav class="bot-nav">
+  <button class="nav-btn active" id="nav-home" onclick="goTo('home')">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-lbl">Home</span>
+  </button>
+  <button class="nav-btn" id="nav-days" onclick="goTo('days')">
+    <span class="nav-icon">📅</span>
+    <span class="nav-lbl">Days</span>
+  </button>
+  <button class="nav-btn" id="nav-bookings" onclick="goTo('bookings')">
+    <span class="nav-icon">🎫</span>
+    <span class="nav-lbl">Booked</span>
+  </button>
+  <button class="nav-btn" id="nav-eat" onclick="goTo('eat')">
+    <span class="nav-icon">🍽️</span>
+    <span class="nav-lbl">Eat</span>
+  </button>
+  <button class="nav-btn" id="nav-info" onclick="goTo('info')">
+    <span class="nav-icon">ℹ️</span>
+    <span class="nav-lbl">Info</span>
+  </button>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+</div><!-- end #app -->
+
+<script>
+// ── NAVIGATION ──
+function goTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('pg-' + page).classList.add('active');
+  document.getElementById('nav-' + page).classList.add('active');
+  // Scroll to top of target page
+  document.getElementById('pg-' + page).scrollTop = 0;
+}
+
+// ── DAY CARD ACCORDION ──
+function toggleDay(card) {
+  const wasOpen = card.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.day-card').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) {
+    card.classList.add('open');
+    // Smooth scroll into view
+    setTimeout(() => {
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 50);
+  }
+}
+
+// ── INFO SECTION ACCORDION ──
+function toggleInfo(section) {
+  section.classList.toggle('open');
+}
+
+// ── COPY TO CLIPBOARD ──
+function copyText(text, el) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('Copied: ' + text));
+  } else {
+    // Fallback for older browsers
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Copied: ' + text);
+  }
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ── COUNTDOWN ──
+function updateCountdown() {
+  const now = new Date();
+  const depart = new Date('2026-07-29T23:55:00');
+  const tripEnd = new Date('2026-08-07T13:15:00');
+
+  const cdLabel = document.getElementById('cd-label');
+  const cdValue = document.getElementById('cd-value');
+  const cdSub   = document.getElementById('cd-sub');
+
+  if (now < depart) {
+    const diff = depart - now;
+    const days = Math.floor(diff / 86400000);
+    const hrs  = Math.floor((diff % 86400000) / 3600000);
+    cdLabel.textContent = 'Days until departure';
+    cdValue.textContent = days + ' days, ' + hrs + ' hours';
+    cdSub.textContent   = 'EWR · July 29, 2026 · 11:55pm';
+  } else if (now >= depart && now <= tripEnd) {
+    const tripStart = new Date('2026-07-29T00:00:00');
+    const dayNum = Math.floor((now - tripStart) / 86400000) + 1;
+    cdLabel.textContent = 'You are here ✈️';
+    cdValue.textContent = 'Day ' + dayNum + ' of the trip';
+    cdSub.textContent   = 'Enjoy every moment!';
+  } else {
+    cdLabel.textContent = 'Trip complete';
+    cdValue.textContent = 'Welcome home! 🏡';
+    cdSub.textContent   = 'What a journey.';
+  }
+}
+
+updateCountdown();
+setInterval(updateCountdown, 60000);
+</script>
+</body>
+</html>
